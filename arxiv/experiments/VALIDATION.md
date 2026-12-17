@@ -18,11 +18,3 @@ The cleanup preserves the submitted arXiv manuscript and its scientific conventi
 The complete 887-step experiment suite has **not** been retrained and recomputed from scratch during this cleanup. The checks above validate the retained implementation, saved-data replay, recipe syntax, and paper build; they do not establish a fresh end-to-end scientific reproduction on different hardware. Full reproduction requires downloading the datasets and pretrained weights, substantial compute and storage, and running the catalog in order. Install this repository in editable mode as documented in `README.md`.
 
 The pre-cleanup Git history was preserved locally. A pre-cleanup source snapshot and the original working-tree diff were retained outside the repository for recovery; no commit or push was made.
-
-## Two-folder layout (26 November 2026)
-
-The Git root is the workspace root. Only `arxiv/` and the root project documentation are published; `aistats/` is an ignored local archive. The manuscript starts at `arxiv/main.tex`; included sections are grouped under `arxiv/sections/`; code and measurements live under `arxiv/experiments/`. AISTATS contains documents only. Old outer workspace directories and the unused environment were removed; the working environment remains locally under `.tools/venv/`.
-
-After relocation, the manuscript builds with unchanged extracted text. Its ZIP contains exactly the 120 declared manuscript dependencies and excludes all code and results. The curvature figure recipe also runs successfully from the new code location.
-
-All 110 regression tests also pass after this relocation. The working Python environment and reproduction CLI were checked at their new paths.
